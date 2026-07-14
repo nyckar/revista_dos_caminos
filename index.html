@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dos caminos una vuda</title>
+    <style>
+        /* =========================================================
+           NUEVO CSS: ESTILO EDITORIAL CIENTÍFICO (NATURALEZA)
+           ========================================================= */
+
+        /* ===== RESET Y ESTILOS BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Merriweather', 'Georgia', serif;
+            background: #f4f7f6;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, .nav-bar {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* ===== DISEÑO PRINCIPAL (LAYOUT) ===== */
+        .magazine {
+            margin-left: 280px;
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        /* ===== NAVEGACIÓN LATERAL FIJA ===== */
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 280px;
+            background: #184583;
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .nav-bar::-webkit-scrollbar { width: 6px; }
+        .nav-bar::-webkit-scrollbar-thumb { background: #3e7052; border-radius: 10px; }
+
+        .nav-bar button {
+            background: transparent;
+            color: #a3c2b1;
+            border: 1px solid transparent;
+            padding: 12px 20px;
+            text-align: left;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-bar button:hover {
+            background: #2a4f3b;
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        .nav-bar button.active-btn {
+            background: #3e7052;
+            color: #ffffff;
+            border-left: 5px solid #f1c40f;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* ===== PÁGINAS (CONTENEDOR DE CONTENIDO) ===== */
+        .page {
+            display: none;
+            background: #ffffff;
+            padding: 60px 70px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: slideInFade 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slideInFade {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== PORTADA ===== */
+        #portada {
+            text-align: center;
+            background: linear-gradient(135deg, #1a3622 0%, #42b1c8 100%);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 80px 40px;
+            box-shadow: 0 20px 40px #83efbd;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #portada::before {
+            content: '';
+            position: absolute;
+            top: -50px; right: -50px;
+            width: 200px; height: 200px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .portada-img {
+            max-width: 180px;
+            margin: 0 auto 30px auto;
+            border-radius: 50%;
+            border: 6px solid #f1c40f;
+            background: #fff;
+            padding: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        #portada h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #37eea8d8;
+            letter-spacing: -1px;
+        }
+
+        #portada .subtitle {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #eaf1ed;
+            margin-bottom: 40px;
+            font-family: 'Merriweather', serif;
+        }
+
+        #portada .meta {
+            font-size: 1.1rem;
+            background: #42b881;
+            padding: 30px;
+            border-radius: 12px;
+            display: inline-block;
+            text-align: left;
+            border-left: 4px solid #83efbd;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        #portada .meta p { margin: 8px 0; }
+
+        /* ===== TÍTULOS DE SECCIÓN ===== */
+        .section-title {
+            font-size: 2.4rem;
+            color: #0f4c6b;
+            border-bottom: 3px solid #3e7052;
+            padding-bottom: 10px;
+            margin-bottom: 35px;
+            display: inline-block;
+        }
+
+        .section-subtitle {
+            font-size: 1.6rem;
+            color: #3e7052;
+            margin: 35px 0 15px 0;
+            font-weight: 600;
+        }
+
+        /* ===== TARJETAS Y CUADROS (GRID) ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #fdfdfc;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 5px solid #83efbd;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: 0.3s ease;
+            border-left: 1px solid #eee;
+            border-right: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+            border-top-color: #2be6f7;
+        }
+
+        .card h4 {
+            color: #1a3622;
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eaeeeb;
+            text-align: left;
+        }
+
+        th {
+            background: #1a3622;
+            color: #f1c40f;
+            font-size: 1.1rem;
+        }
+
+        tr:nth-child(even) { background: #f8fbf9; }
+        tr:hover { background: #f1f5f2; }
+
+        /* ===== LISTAS Y TEXTOS ===== */
+        ul, ol { padding-left: 30px; margin: 15px 0; }
+        li { margin-bottom: 8px; }
+        strong { color: #1a3622; }
+        
+        a { color: #3e7052; text-decoration: none; font-weight: 600; transition: 0.2s;}
+        a:hover { color: #f1c40f; }
+
+        /* ===== GLOSARIO ===== */
+        .glossary-item {
+            display: flex;
+            border-bottom: 1px dashed #d0ddd5;
+            padding: 15px 0;
+            align-items: baseline;
+        }
+
+        .glossary-item strong {
+            min-width: 160px;
+            color: #3e7052;
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        /* ===== ACTIVIDADES ===== */
+        .activity-box {
+            background: #f8fbf9;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid #d0ddd5;
+            border-left: 6px solid #f1c40f;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .activity-box h4 {
+            color: #1a3622;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .activity-box label {
+            display: block;
+            margin: 10px 0;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .activity-box input[type="text"],
+        .activity-box select {
+            padding: 10px;
+            border: 1px solid #b7c7be;
+            border-radius: 6px;
+            width: 100%;
+            max-width: 300px;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        .btn-check {
+            background: #3e7052;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
+
+        .btn-check:hover { background: #1a3622; }
+
+        /* ===== RESPONSIVE (Móviles y Tablets) ===== */
+        @media (max-width: 992px) {
+            .magazine { margin-left: 0; padding: 20px; padding-top: 80px; }
+            .nav-bar { 
+                width: 100%; height: 70px; bottom: auto; 
+                flex-direction: row; align-items: center; 
+                padding: 10px; gap: 10px; overflow-x: auto; overflow-y: hidden;
+            }
+            .nav-bar::-webkit-scrollbar { height: 4px; }
+            .nav-bar button { padding: 8px 15px; white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; }
+            .nav-bar button.active-btn { border-left: none; border-bottom: 3px solid #83efbd; }
+            .page { padding: 40px 30px; }
+            #portada h1 { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 600px) {
+            .page { padding: 30px 20px; }
+            .glossary-item { flex-direction: column; }
+        }
+
+        /* ===== ESTILOS PARA GENERAR EL PDF OBLIGATORIO ===== */
+        @media print {
+            body { background: #fff; color: #000; display: block; }
+            .nav-bar { display: none !important; }
+            .magazine { margin-left: 0; padding: 0; display: block; max-width: 100%; }
+            .page { 
+                display: block !important; 
+                opacity: 1 !important; 
+                animation: none; 
+                page-break-after: always;
+                padding: 40px 0;
+                box-shadow: none;
+                max-width: 100%;
+                border-radius: 0;
+            }
+            .card, .activity-box { border: 1px solid #ccc; box-shadow: none; page-break-inside: avoid; border-top: 1px solid #ccc; border-left: 1px solid #ccc;}
+            #portada { background: none; color: #000; box-shadow: none; padding: 40px 0; }
+            #portada h1 { color: #000; }
+            #portada .subtitle { color: #333; }
+            #portada .meta { background: none; border: 1px solid #000; color: #000; }
+            .section-title { border-bottom-color: #000; color: #000; }
+            th { background: #f0f0f0; color: #000; border: 1px solid #000; }
+            td { border: 1px solid #000; }
+        }
+        .page img:not(.portada-img) {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magazine">
+
+        <!-- ========================================================= -->
+        <!-- BARRA DE NAVEGACIÓN LATERAL -->
+        <!-- ========================================================= -->
+        <div class="nav-bar" id="navButtons">
+            <!-- se llenará con JS -->
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- PORTADA (página 1) -->
+        <!-- ========================================================= -->
+        <div class="page active" id="portada">
+            <img src="https://cdn-icons-png.flaticon.com/512/2917/2917995.png" alt="Biología celular" class="portada-img" />
+            <h1 style="font-family:Georgia, 'Times New Roman', Times, serif;">La vida tiene bateria</h1>
+            <div class="subtitle">Energia 24/7</div>
+            <div class="meta">
+                <p><strong>Institución:</strong>Colegio De Estudios Cientoficos Del Estado De México (CECyTEM)</p>
+                <p><strong>Asignatura:</strong> Biología</p>
+                <p><strong>Alumno:</strong> Emanuel Vena López</p>
+                <p><strong>Especialidad:</strong> Técnico en Programación - 6° Semestre</p>
+                <p><strong>Docente:</strong> Rocio Piedra Matias</p>
+                <p><strong>Fecha:</strong> 14 de julio de 2026</p>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- ÍNDICE (página 2) -->
+        <!-- ========================================================= -->
+        <div class="page" id="indice">
+            <h2 class="section-title">Índice Interactivo</h2>
+            <ul style="font-size:1.15rem; list-style:none; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px 30px; font-family:'Segoe UI', sans-serif;">
+                <li>🌿 <a href="#" onclick="navigateTo('portada')">Portada</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('indice')">Índice</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema1')">1. Concepto de célula</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema2')">2. Tipos de células</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema3')">3. Funciones y organelos</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema4')">4. Unicelulares y pluricelulares</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema5')">5. Biomoléculas</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema6')">6. Niveles de organización</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema7')">7. Respiración celular</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema8')">8. Tipos de respiración</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema9')">9. Respiración aerobia</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tema10')">10. Evolución</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('tecnologia')">Biología y Tecnología</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('sabias')">Sabías que...</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('actividades')">Actividades</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('glosario')">Glosario</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('conclusion')">Conclusión</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('referencias')">Referencias</a></li>
+                <li>🌿 <a href="#" onclick="navigateTo('evidencias')">Evidencias</a></li>
+            </ul>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 1: CONCEPTO DE CÉLULA (página 3) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema1">
+            <h2 class="section-title">1. Concepto de célula</h2>
+            <div class="card-grid">
+                <div class="card"><h4>Definición científica</h4><p>La célula es la <strong>unidad estructural, funcional y de origen</strong> de todos los seres vivos. Es el sistema más pequeño que puede considerarse vivo, ya que realiza las tres funciones vitales: <em>nutrición, relación y reproducción</em>.</p></div>
+                <div class="card"><h4>Historia del descubrimiento</h4><p><strong>1665</strong> – Robert Hooke observa "celdas" en una lámina de corcho usando un microscopio rudimentario.<br>
+                <strong>1674</strong> – Antonie van Leeuwenhoek descubre microorganismos (protozoos y bacterias).<br>
+                <strong>1839</strong> – Matthias Schleiden (botánico) y Theodor Schwann (zoólogo) formulan la <strong>Teoría Celular</strong>.<br>
+                <strong>1855</strong> – Rudolf Virchow postula: <em>"Omnis cellula e cellula"</em> (toda célula proviene de otra célula).</p></div>
+                <div class="card"><h4>Teoría celular</h4><p><strong>1.</strong> Todos los seres vivos están compuestos por una o más células.<br>
+                <strong>2.</strong> La célula es la unidad básica de la vida.<br>
+                <strong>3.</strong> Toda célula proviene de otra célula preexistente.<br>
+                (Actualmente se añade: la célula contiene la información genética que dirige su actividad y se transmite a la descendencia).</p></div>
+            </div>
+            <div class="card-grid">
+                <div class="card"><h4>Características principales</h4><p>• Membrana plasmática (barrera selectiva).<br>• Citoplasma (medio interno).<br>• Material genético (ADN).<br>• Ribosomas (síntesis de proteínas).<br>• Metabolismo propio (reacciones químicas).<br>• Capacidad de reproducción (división celular).</p></div>
+                <div class="card"><h4>Importancia para los seres vivos</h4><p>La célula es la base de toda la vida. Comprender su funcionamiento permite:<br>• Desarrollar tratamientos médicos (cáncer, enfermedades genéticas).<br>• Mejorar cultivos (biotecnología vegetal).<br>• Crear biocombustibles y fármacos.<br>• Entender la evolución y la biodiversidad.</p></div>
+            </div>
+            <h3 class="section-subtitle">Línea del tiempo ampliada</h3>
+            <ul>
+                <li><strong>1665</strong> – Hooke acuña el término "célula".</li>
+                <li><strong>1674</strong> – Leeuwenhoek descubre microorganismos.</li>
+                <li><strong>1839</strong> – Schleiden y Schwann: Teoría Celular.</li>
+                <li><strong>1855</strong> – Virchow: "Omnis cellula e cellula".</li>
+                <li><strong>1930</strong> – Primer microscopio electrónico (revela organelos).</li>
+                <li><strong>1953</strong> – Watson y Crick descubren la estructura del ADN.</li>
+                <li><strong>1996</strong> – Nace la clonación (Dolly la oveja).</li>
+                <li><strong>2020</strong> – Edición genética CRISPR-Cas9 revoluciona la biotecnología.</li>
+            </ul>
+            <h3 class="section-subtitle">Curiosidades científicas</h3>
+            <ul>
+                <li>El cuerpo humano tiene aproximadamente <strong>37 billones</strong> de células.</li>
+                <li>La célula más grande del mundo es el <strong>óvulo</strong> (0.1 mm de diámetro).</li>
+                <li>Las <strong>neuronas</strong> pueden medir hasta 1 metro de largo (desde la médula hasta los pies).</li>
+                <li>Las células se renuevan constantemente: los glóbulos rojos viven ~120 días.</li>
+            </ul>
+            <img src="comer.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 2: TIPOS DE CÉLULAS (página 4) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema2">
+            <h2 class="section-title">2. Tipos de células</h2>
+            <p>Existen dos grandes grupos de células según su complejidad estructural: <strong>procariotas</strong> y <strong>eucariotas</strong>. Esta clasificación es fundamental en biología y tiene implicaciones evolutivas y funcionales.</p>
+            <div class="card-grid">
+                <div class="card"><h4>Célula Procariota</h4><p><strong>Características:</strong> Ausencia de núcleo definido; el ADN se encuentra en una región llamada <em>nucleoide</em>. Pared celular compuesta por peptidoglicano (en bacterias). Ribosomas 70S. No poseen organelos membranosos (excepto algunos como los tilacoides en cianobacterias).<br><br><strong>Ejemplos:</strong> Bacterias (E. coli, Streptococcus), arqueas (metanógenas, halófilas).</p></div>
+                <div class="card"><h4>Célula Eucariota</h4><p><strong>Características:</strong> Núcleo verdadero rodeado por una membrana nuclear (carioteca). ADN lineal organizado en cromosomas con histonas. Poseen múltiples organelos membranosos (mitocondrias, retículo, Golgi, etc.). Ribosomas 80S. Pueden formar organismos unicelulares o pluricelulares.<br><br><strong>Ejemplos:</strong> Animales, plantas, hongos, protozoos (como Amoeba y Paramecium).</p></div>
+            </div>
+            <h3 class="section-subtitle">Tabla comparativa detallada</h3>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Característica</th><th>Procariota</th><th>Eucariota</th></tr>
+                    <tr><td><strong>Tamaño</strong></td><td>1–10 μm</td><td>10–100 μm</td></tr>
+                    <tr><td><strong>Núcleo</strong></td><td>Sin núcleo (nucleoide)</td><td>Núcleo verdadero</td></tr>
+                    <tr><td><strong>ADN</strong></td><td>Circular, desnudo (sin histonas)</td><td>Lineal, con histonas (cromatina)</td></tr>
+                    <tr><td><strong>Organelos membranosos</strong></td><td>No (solo ribosomas)</td><td>Sí (mitocondrias, Golgi, etc.)</td></tr>
+                    <tr><td><strong>Pared celular</strong></td><td>Peptidoglicano (bacterias)</td><td>Celulosa (plantas), quitina (hongos)</td></tr>
+                    <tr><td><strong>Ribosomas</strong></td><td>70S</td><td>80S (excepto mitocondrias y cloroplastos)</td></tr>
+                    <tr><td><strong>Reproducción</strong></td><td>Fisión binaria</td><td>Mitosis (crecimiento) y meiosis (gametos)</td></tr>
+                    <tr><td><strong>Ejemplos</strong></td><td>Bacterias, arqueas</td><td>Animales, plantas, hongos, protistas</td></tr>
+                </table>
+            </div>
+            <img src="pop.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 3: FUNCIONES Y ORGANELOS (página 5) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema3">
+            <h2 class="section-title">3. Funciones celulares y organización</h2>
+            <p>Todas las células realizan tres funciones vitales básicas que garantizan su supervivencia y la del organismo completo:</p>
+            <div class="card-grid">
+                <div class="card"><h4>Nutrición celular</h4><p>Proceso por el cual la célula incorpora materia y energía del exterior para mantener su estructura y realizar sus funciones. Incluye la <strong>digestión</strong> (degradación de macromoléculas), el <strong>metabolismo</strong> (anabolismo y catabolismo) y la <strong>excreción</strong> de desechos.</p></div>
+                <div class="card"><h4>Relación celular</h4><p>Capacidad de percibir estímulos del medio (luz, temperatura, sustancias químicas) y generar una respuesta adecuada. Ejemplos: <strong>quimiotaxis</strong> (movimiento hacia nutrientes), <strong>fototaxis</strong> (movimiento hacia la luz), comunicación intercelular mediante señales químicas (hormonas, neurotransmisores).</p></div>
+                <div class="card"><h4>Reproducción celular</h4><p>Proceso por el cual una célula madre da origen a células hijas. Puede ser <strong>mitosis</strong> (división equitativa para crecimiento y reparación) o <strong>meiosis</strong> (producción de gametos con variabilidad genética).</p></div>
+            </div>
+            <h3 class="section-subtitle">Organelos celulares y sus funciones (con analogías tecnológicas)</h3>
+            <ul>
+                <li><strong>Núcleo:</strong> Almacena el ADN y regula la expresión génica. <em>Analogía:</em> el "cerebro" o "servidor central" de la célula.</li>
+                <li><strong>Membrana plasmática:</strong> Barrera selectiva que controla el intercambio de sustancias. <em>Analogía:</em> firewall de una red.</li>
+                <li><strong>Citoplasma:</strong> Medio acuoso donde ocurren muchas reacciones y se suspenden los organelos. <em>Analogía:</em> sistema operativo que sirve de base.</li>
+                <li><strong>Ribosomas:</strong> Fábricas de proteínas (traducción del ARNm). <em>Analogía:</em> compiladores que generan código ejecutable.</li>
+                <li><strong>Mitocondrias:</strong> Centrales energéticas; producen ATP mediante respiración aerobia. <em>Analogía:</em> planta de energía o batería.</li>
+                <li><strong>Retículo endoplásmico (RE):</strong> Red de membranas para síntesis de lípidos y proteínas (RE rugoso con ribosomas). <em>Analogía:</em> cadena de montaje.</li>
+                <li><strong>Aparato de Golgi:</strong> Modifica, empaqueta y distribuye proteínas y lípidos. <em>Analogía:</em> centro de distribución y empaquetado.</li>
+                <li><strong>Lisosomas:</strong> Vesículas con enzimas digestivas; reciclan componentes celulares. <em>Analogía:</em> servicio de reciclaje y limpieza.</li>
+                <li><strong>Vacuolas:</strong> Almacenan agua, nutrientes y desechos; en plantas mantienen la turgencia. <em>Analogía:</em> almacenamiento en la nube.</li>
+                <li><strong>Cloroplastos:</strong> Realizan la fotosíntesis (solo en plantas y algas). <em>Analogía:</em> paneles solares que convierten luz en energía química.</li>
+            </ul>
+            <img src="partes.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 4: UNICELULARES Y PLURICELULARES (página 6) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema4">
+            <h2 class="section-title">4. Organismos unicelulares y pluricelulares</h2>
+            <p>La vida en la Tierra se presenta en dos grandes modalidades según el número de células que componen al organismo. Esta diferencia condiciona su tamaño, complejidad y estrategias de supervivencia.</p>
+            <div class="table-wrap">
+                <table>
+                    <tr><th>Característica</th><th>Unicelular</th><th>Pluricelular</th></tr>
+                    <tr><td><strong>Concepto</strong></td><td>Organismo formado por una sola célula que realiza todas las funciones vitales.</td><td>Organismo compuesto por muchas células especializadas que se organizan en tejidos, órganos y sistemas.</td></tr>
+                    <tr><td><strong>Nº de células</strong></td><td>1</td><td>De miles a billones (ej. humano: ~37 billones).</td></tr>
+                    <tr><td><strong>Ventajas</strong></td><td>• Reproducción rápida (fisión binaria).<br>• Alta eficiencia energética.<br>• Pueden colonizar ambientes extremos.</td><td>• Mayor tamaño y longevidad.<br>• Especialización celular (mayor eficiencia).<br>• Adaptabilidad y homeostasis compleja.</td></tr>
+                    <tr><td><strong>Desventajas</strong></td><td>• Vida corta (días o semanas).<br>• Vulnerabilidad a cambios del entorno.<br>• Limitación de tamaño.</td><td>• Mayor demanda de energía.<br>• Necesitan sistemas de transporte (circulatorio, respiratorio).<br>• Mayor riesgo de cáncer (fallos en división).</td></tr>
+                    <tr><td><strong>Ejemplos</strong></td><td>Bacterias, arqueas, levaduras, Amoeba, Paramecium.</td><td>Humanos, árboles, insectos, hongos, algas multicelulares.</td></tr>
+                </table>
+            </div>
+            <p><strong>Dato curioso:</strong> Algunos organismos pueden alternar entre ambas formas, como las <em>Dictyostelium</em> (amebas sociales) que se agrupan formando un pseudopluricelular cuando escasea el alimento.</p>
+            <img src="seres.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 5: BIOMOLÉCULAS (página 7) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema5">
+            <h2 class="section-title">5. Biomoléculas</h2>
+            <p>Las biomoléculas son compuestos químicos presentes en los seres vivos. Se clasifican en inorgánicas (agua, sales) y orgánicas (carbohidratos, lípidos, proteínas, ácidos nucleicos). Aquí nos centraremos en las orgánicas por su papel estructural y funcional.</p>
+            <div class="card-grid">
+                <div class="card"><h4>Carbohidratos (Glúcidos)</h4>
+                    <p><strong>Función:</strong> Principal fuente de energía (4 kcal/g) y reserva estructural (pared celular, exoesqueleto).<br>
+                    <strong>Clasificación:</strong> <em>Monosacáridos</em> (glucosa, fructosa), <em>Disacáridos</em> (sacarosa, lactosa) y <em>Polisacáridos</em> (almidón, glucógeno, celulosa).<br>
+                    <strong>Ejemplos:</strong> Glucosa en la sangre, almidón en patatas, celulosa en la madera.</p>
+                </div>
+                <div class="card"><h4>Lípidos</h4>
+                    <p><strong>Función:</strong> Reserva energética a largo plazo (9 kcal/g), aislante térmico, componente de membranas (bicapa lipídica) y precursor de hormonas (esteroides).<br>
+                    <strong>Tipos:</strong> Triglicéridos, fosfolípidos, esteroides (colesterol, testosterona).<br>
+                    <strong>Importancia:</strong> Los fosfolípidos forman la membrana celular, esencial para la compartimentalización.</p>
+                </div>
+                <div class="card"><h4>Proteínas</h4>
+                    <p><strong>Estructura:</strong> Polímeros de aminoácidos (20 tipos) unidos por enlaces peptídicos. Presentan cuatro niveles de organización: primaria, secundaria, terciaria y cuaternaria.<br>
+                    <strong>Funciones:</strong> Enzimática (catalizan reacciones), estructural (colágeno), transporte (hemoglobina), defensa (anticuerpos), regulación (hormonas).<br>
+                    <strong>Ejemplos:</strong> Queratina (pelo, uñas), hemoglobina (transporte de O₂), insulina (regulación de glucosa).</p>
+                </div>
+                <div class="card"><h4>Ácidos nucleicos</h4>
+                    <p><strong>ADN:</strong> Ácido desoxirribonucleico. Almacena y transmite la información genética de generación en generación. Tiene estructura de doble hélice.<br>
+                    <strong>ARN:</strong> Ácido ribonucleico. Actúa como mensajero (ARNm), estructural (ARNr) y adaptador (ARNt) en la síntesis de proteínas.<br>
+                    Ambos son polímeros de nucleótidos y son la base de la herencia y la expresión génica.</p>
+                </div>
+            </div>
+            <img src="c.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 6: NIVELES DE ORGANIZACIÓN (página 8) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema6">
+            <h2 class="section-title">6. Niveles de organización biológica</h2>
+            <p>La materia viva se organiza jerárquicamente desde lo más simple (átomos) hasta los sistemas ecológicos más complejos (biosfera). Cada nivel presenta <strong>propiedades emergentes</strong> que no existen en los niveles inferiores.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:15px; background:#f8fbf9; padding:25px; border-radius:12px; border:1px solid #d0ddd5; font-family:'Segoe UI', sans-serif;">
+                <div><strong>1. Átomo:</strong> Unidad básica de la materia (ej. carbono, hidrógeno).</div>
+                <div><strong>2. Molécula:</strong> Unión de átomos (ej. agua, glucosa, ADN).</div>
+                <div><strong>3. Organelo:</strong> Estructura funcional dentro de la célula (ej. mitocondria).</div>
+                <div><strong>4. Célula:</strong> Unidad más pequeña de vida.</div>
+                <div><strong>5. Tejido:</strong> Conjunto de células similares que cumplen una función (ej. tejido muscular).</div>
+                <div><strong>6. Órgano:</strong> Estructura formada por varios tejidos (ej. corazón, hígado).</div>
+                <div><strong>7. Sistema:</strong> Conjunto de órganos que trabajan juntos (ej. sistema circulatorio).</div>
+                <div><strong>8. Organismo:</strong> Individuo completo (ej. un ser humano).</div>
+                <div><strong>9. Población:</strong> Conjunto de individuos de la misma especie en un área (ej. manada de lobos).</div>
+                <div><strong>10. Comunidad:</strong> Conjunto de poblaciones de diferentes especies que interactúan.</div>
+                <div><strong>11. Ecosistema:</strong> Comunidad + el medio físico (factores abióticos).</div>
+                <div><strong>12. Biosfera:</strong> Todos los ecosistemas de la Tierra, la zona de vida.</div>
+            </div>
+            <img src="niveles.jpeg" alt="">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 7: RESPIRACIÓN CELULAR (página 9) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema7">
+            <h2 class="section-title">7. Respiración celular</h2>
+            <p><strong>Definición:</strong> Conjunto de reacciones metabólicas que liberan energía (ATP) a partir de moléculas orgánicas, principalmente glucosa, mediante procesos de oxidación-reducción.</p>
+            <p><strong>Objetivo:</strong> Generar ATP para impulsar reacciones endergónicas (síntesis, transporte, movimiento).</p>
+            <p><strong>Importancia:</strong> Sin respiración celular, la vida activa sería imposible. Es el motor energético de todas las células.</p>
+            <p><strong>Producción de ATP:</strong> Depende de la ruta: en respiración aerobia se obtienen <strong>36–38 ATP</strong> por molécula de glucosa; en anaerobia solo <strong>2 ATP</strong> (fermentación).</p>
+            <p><strong>Ecuación general aerobia:</strong><br>
+            C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + energía (ATP + calor).</p>
+            <img src="general.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 8: TIPOS DE RESPIRACIÓN (página 10) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema8">
+            <h2 class="section-title">8. Tipos de respiración celular</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Respiración aerobia</h4>
+                    <p><strong>Características:</strong> Requiere oxígeno (O₂) como aceptor final de electrones. Es la ruta más eficiente energéticamente.<br>
+                    <strong>Lugar:</strong> Inicia en el citoplasma (glucólisis) y continúa en la mitocondria (ciclo de Krebs y cadena transportadora).<br>
+                    <strong>Reactivos / Productos:</strong> Glucosa + O₂ → CO₂ + H₂O + ATP.<br>
+                    <strong>Rendimiento:</strong> 36–38 ATP por glucosa.</p>
+                </div>
+                <div class="card">
+                    <h4>Respiración anaerobia (Fermentación)</h4>
+                    <p><strong>Características:</strong> No utiliza oxígeno; emplea aceptores de electrones orgánicos. Es menos eficiente y produce solo 2 ATP.<br>
+                    <strong>Fermentación láctica:</strong> Ocurre en músculos bajo ejercicio intenso y en bacterias del yogur. Producto: ácido láctico.<br>
+                    <strong>Fermentación alcohólica:</strong> Ocurre en levaduras (pan, cerveza). Productos: etanol y CO₂.<br>
+                    <strong>Importancia industrial:</strong> Se usa en la producción de alimentos fermentados y biocombustibles.</p>
+                </div>
+            </div>
+            <img src="a.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 9: RESPIRACIÓN AEROBIA A DETALLE (página 11) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema9">
+            <h2 class="section-title">9. Respiración aerobia a detalle</h2>
+            <p>La respiración aerobia consta de tres etapas principales que ocurren en diferentes compartimentos celulares. A continuación se describen:</p>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>1. Glucólisis</h4>
+                    <p><strong>Ubicación:</strong> Citoplasma.<br>
+                    <strong>Proceso:</strong> Una molécula de glucosa (6 carbonos) se degrada enzimáticamente en dos moléculas de piruvato (3 carbonos).<br>
+                    <strong>Balance neto:</strong> 2 ATP (por fosforilación a nivel de sustrato) y 2 NADH (transportadores de electrones).<br>
+                    <strong>Observación:</strong> No requiere oxígeno; ocurre tanto en aerobiosis como en anaerobiosis.</p>
+                </div>
+                <div class="card">
+                    <h4>2. Ciclo de Krebs (Ácido cítrico)</h4>
+                    <p><strong>Ubicación:</strong> Matriz mitocondrial.<br>
+                    <strong>Proceso:</strong> El piruvato se convierte en acetil-CoA y entra al ciclo, donde se oxida completamente a CO₂. Se generan 3 NADH, 1 FADH₂ y 1 GTP (equivalente a ATP) por vuelta (por cada piruvato).<br>
+                    <strong>Observación:</strong> Las coenzimas reducidas (NADH, FADH₂) son cruciales para la siguiente etapa.</p>
+                </div>
+                <div class="card">
+                    <h4>3. Cadena transportadora de electrones (CTE) y Fosforilación oxidativa</h4>
+                    <p><strong>Ubicación:</strong> Membrana interna mitocondrial (crestas).<br>
+                    <strong>Proceso:</strong> Los electrones de NADH y FADH₂ son transferidos a través de complejos proteicos, liberando energía que se usa para bombear protones (H⁺) al espacio intermembrana. El flujo de protones a favor de gradiente a través de la <strong>ATP sintasa</strong> produce ATP (fosforilación oxidativa). El O₂ actúa como aceptor final de electrones, formando agua (H₂O).<br>
+                    <strong>Rendimiento:</strong> Hasta 34 ATP por glucosa (dependiendo del sistema de lanzadera).</p>
+                </div>
+            </div>
+            <img src="extendido.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TEMA 10: EVOLUCIÓN (página 12) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tema10">
+            <h2 class="section-title">10. Evolución biológica</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Concepto y Evidencias</h4>
+                    <p>La evolución es el <strong>cambio en la frecuencia de los alelos</strong> en una población a lo largo de las generaciones. Las evidencias son múltiples:</p>
+                    <ul>
+                        <li><strong>Fósiles:</strong> Registro de organismos extintos que muestran transiciones morfológicas.</li>
+                        <li><strong>Anatomía comparada:</strong> Órganos homólogos (misma estructura, distinta función, ej. extremidades de vertebrados).</li>
+                        <li><strong>Embriología:</strong> Similitudes en el desarrollo embrionario temprano.</li>
+                        <li><strong>Biología molecular:</strong> Secuencias de ADN y proteínas muy similares entre especies emparentadas (ej. humanos y chimpancés comparten ~98.8% del ADN).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Mecanismos Evolutivos</h4>
+                    <p><strong>Selección natural:</strong> Los individuos con rasgos más adaptativos al medio sobreviven y se reproducen más (propuesto por Darwin y Wallace).<br>
+                    <strong>Adaptación:</strong> Rasgo heredable que mejora la capacidad de sobrevivir y reproducirse en un ambiente.<br>
+                    <strong>Variabilidad genética:</strong> Surge por mutaciones, recombinación genética y flujo génico.<br>
+                    <strong>Especiación:</strong> Proceso por el cual una población se divide en dos o más especies distintas, generalmente por aislamiento geográfico o reproductivo.<br>
+                    <strong>Deriva génica:</strong> Cambios aleatorios en la frecuencia alélica, sobre todo en poblaciones pequeñas.</p>
+                </div>
+            </div>
+            <h3 class="section-subtitle">Aportaciones Históricas</h3>
+            <ul>
+                <li><strong>Charles Darwin (1859):</strong> Publica <em>"El origen de las especies"</em>, donde presenta la selección natural como motor evolutivo, respaldado por sus observaciones en el viaje del HMS Beagle (especialmente en las Islas Galápagos).</li>
+                <li><strong>Alfred Russel Wallace:</strong> Naturalista que, de forma independiente, llegó a las mismas conclusiones sobre la selección natural a partir de sus estudios en el archipiélago malayo. Su trabajo impulsó a Darwin a publicar su teoría.</li>
+                <li><strong>Gregor Mendel (1865):</strong> Aunque no relacionado directamente con la evolución en su tiempo, sus leyes de la herencia sentaron las bases de la genética moderna, que explica la variabilidad sobre la que actúa la selección.</li>
+                <li><strong>Teoría sintética (Neodarwinismo):</strong> Integra la genética de poblaciones con la selección natural (década de 1930-1940), siendo el paradigma actual.</li>
+            </ul>
+            <p><strong>Conexión con la programación:</strong> Los <strong>algoritmos genéticos</strong> y la <strong>programación evolutiva</strong> se inspiran en estos principios para resolver problemas de optimización, demostrando que la evolución es un concepto universal.</p>
+            <img src="evolucion.jpeg">
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SECCIÓN TECNOLÓGICA (página 13) -->
+        <!-- ========================================================= -->
+        <div class="page" id="tecnologia">
+            <h2 class="section-title">Biología y Tecnología</h2>
+            <p>Como Técnico en Programación, es fascinante observar cómo la informática está revolucionando las ciencias biológicas, creando campos híbridos esenciales para la investigación moderna. Aquí algunos ejemplos clave:</p>
+            <div class="card-grid">
+                <div class="card"><h4>Inteligencia Artificial (IA)</h4><p>Sistemas como <strong>AlphaFold</strong> de Google DeepMind han resuelto el problema del plegamiento de proteínas en 3D, un hito que acelera el descubrimiento de fármacos y la comprensión de enfermedades. También se usan redes neuronales para diagnosticar cáncer en imágenes médicas.</p></div>
+                <div class="card"><h4>Bioinformática</h4><p>Disciplina que utiliza algoritmos computacionales, minería de datos y aprendizaje automático para interpretar y organizar volúmenes masivos de datos biológicos y genómicos. Herramientas como <strong>BLAST</strong> permiten comparar secuencias de ADN/proteínas.</p></div>
+                <div class="card"><h4>Secuenciación de ADN</h4><p>Tecnologías como NGS (Next-Generation Sequencing) permiten decodificar genomas enteros en horas, gracias al procesamiento en paralelo y el uso de pipelines de datos. Esto ha hecho posible la genómica personalizada.</p></div>
+                <div class="card"><h4>Bases de datos biológicas</h4><p>Repositorios estructurados como <strong>NCBI</strong> (GenBank, PubMed), <strong>UniProt</strong> (proteínas) o <strong>PDB</strong> (estructuras 3D) almacenan información accesible mediante consultas programáticas (API). Son el equivalente a las bibliotecas digitales de la biología.</p></div>
+                <div class="card"><h4>Aplicaciones móviles</h4><p>Apps como <em>BioDigital Human</em>, <em>3D Cell</em> o <em>iNaturalist</em> usan motores gráficos y realidad aumentada para enseñar anatomía, biología celular y biodiversidad de manera interactiva.</p></div>
+                <div class="card"><h4>Software de investigación</h4><p>Lenguajes como <strong>Python</strong> (con librerías Biopython, scikit-learn), <strong>R</strong> (estadística), <strong>BLAST</strong> (alineamiento), <strong>PyMOL</strong> (visualización molecular) y <strong>MATLAB</strong> son herramientas cotidianas en laboratorios y centros de investigación.</p></div>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SABÍAS QUE... (página 14) -->
+        <!-- ========================================================= -->
+        <div class="page" id="sabias">
+            <h2 class="section-title">Sabías que...</h2>
+            <ul style="font-size:1.15rem; list-style-type:circle; padding-left:30px; line-height:2;">
+                <li>El ADN desenrollado de una sola célula humana mediría aproximadamente <strong>2 metros</strong> de largo.</li>
+                <li>Las mitocondrias poseen su propio ADN circular, diferente al núcleo, apoyando la teoría endosimbiótica (evolución a partir de bacterias).</li>
+                <li>Los glóbulos rojos no tienen núcleo; lo expulsan para tener más espacio para transportar oxígeno y viven unos 120 días.</li>
+                <li>El cerebro humano está compuesto por unas asombrosas <strong>86,000 millones</strong> de neuronas.</li>
+                <li>La mayor parte del peso que perdemos al "quemar grasa" se exhala en forma de <strong>Dióxido de Carbono (CO₂)</strong> por los pulmones, producto de la respiración celular.</li>
+                <li>Existen solo 20 aminoácidos estándar, pero pueden combinarse para formar millones de proteínas distintas.</li>
+                <li>La celulosa (un carbohidrato) es el compuesto orgánico más abundante en la Tierra, formando la pared de las plantas.</li>
+                <li>La evolución biológica no actúa sobre individuos aislados, sino sobre poblaciones enteras a lo largo del tiempo.</li>
+                <li>Una molécula de ATP es reciclada miles de veces en un solo día dentro de tu cuerpo.</li>
+                <li>Compartimos cerca del <strong>50%</strong> de nuestros genes con los plátanos, evidencia de un ancestro común universal lejano.</li>
+                <li>El <strong>genoma humano</strong> contiene aproximadamente 3,000 millones de pares de bases.</li>
+                <li>La bacteria <em>Deinococcus radiodurans</em> puede sobrevivir a dosis de radiación 3,000 veces mayores que las letales para los humanos.</li>
+            </ul>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- ACTIVIDADES (página 15) -->
+        <!-- ========================================================= -->
+        <div class="page" id="actividades">
+            <h2 class="section-title">Actividades Interactivas</h2>
+            <p>Pon a prueba tus conocimientos con estas actividades. Las respuestas se verifican al instante.</p>
+
+            <div class="activity-box">
+                <h4>1. Pregunta de opción múltiple</h4>
+                <p><strong>¿Quién formuló la teoría celular junto con Theodor Schwann?</strong></p>
+                <label><input type="radio" name="q1" value="a"> a) Robert Hooke</label>
+                <label><input type="radio" name="q1" value="b"> b) Matthias Schleiden</label>
+                <label><input type="radio" name="q1" value="c"> c) Rudolf Virchow</label>
+                <button class="btn-check" onclick="checkMC()">Verificar Respuesta</button>
+                <p id="mc-result" style="margin-top:10px; font-weight:bold;"></p>
+            </div>
+
+            <div class="activity-box">
+                <h4>2. Falso o Verdadero</h4>
+                <p><strong>Las células procariotas se caracterizan por tener un núcleo perfectamente definido rodeado por una membrana.</strong></p>
+                <label><input type="radio" name="fv1" value="v"> Verdadero</label>
+                <label><input type="radio" name="fv1" value="f"> Falso</label>
+                <button class="btn-check" onclick="checkFV()">Verificar Respuesta</button>
+                <p id="fv-result" style="margin-top:10px; font-weight:bold;"></p>
+            </div>
+
+            <div class="activity-box">
+                <h4>3. Relacionar columnas</h4>
+                <p>Asocia el organelo celular con su función principal:</p>
+                <div style="margin: 15px 0; display:grid; grid-template-columns: 1fr; gap: 10px;">
+                    <label><strong>Mitocondria:</strong> 
+                        <select id="rel1">
+                            <option value="">-- Selecciona --</option>
+                            <option value="a">Digestión intracelular</option>
+                            <option value="b">Respiración y energía (ATP)</option>
+                            <option value="c">Fotosíntesis</option>
+                        </select>
+                    </label>
+                    <label><strong>Cloroplasto:</strong> 
+                        <select id="rel2">
+                            <option value="">-- Selecciona --</option>
+                            <option value="a">Digestión intracelular</option>
+                            <option value="b">Respiración y energía (ATP)</option>
+                            <option value="c">Fotosíntesis</option>
+                        </select>
+                    </label>
+                    <label><strong>Lisosoma:</strong> 
+                        <select id="rel3">
+                            <option value="">-- Selecciona --</option>
+                            <option value="a">Digestión intracelular</option>
+                            <option value="b">Respiración y energía (ATP)</option>
+                            <option value="c">Fotosíntesis</option>
+                        </select>
+                    </label>
+                </div>
+                <button class="btn-check" onclick="checkRel()">Verificar Respuestas</button>
+                <p id="rel-result" style="margin-top:10px; font-weight:bold;"></p>
+            </div>
+
+            <div class="activity-box">
+    <h4>4. Relaciona columnas (niveles de organización)</h4>
+    <p>Asocia cada nivel con un ejemplo correcto:</p>
+    <div style="margin: 15px 0; display:grid; grid-template-columns: 1fr; gap: 10px;">
+        <label><strong>Tejido:</strong>
+            <select id="rel7">
+                <option value="">-- Selecciona --</option>
+                <option value="a">Corazón</option>
+                <option value="b">Músculo</option>
+                <option value="c">Sistema circulatorio</option>
+            </select>
+        </label>
+        <label><strong>Órgano:</strong>
+            <select id="rel8">
+                <option value="">-- Selecciona --</option>
+                <option value="a">Corazón</option>
+                <option value="b">Músculo</option>
+                <option value="c">Sistema circulatorio</option>
+            </select>
+        </label>
+        <label><strong>Sistema:</strong>
+            <select id="rel9">
+                <option value="">-- Selecciona --</option>
+                <option value="a">Corazón</option>
+                <option value="b">Músculo</option>
+                <option value="c">Sistema circulatorio</option>
+            </select>
+        </label>
+    </div>
+    <button class="btn-check" onclick="checkRel3()">Verificar Respuestas</button>
+    <p id="rel-result3" style="margin-top:10px; font-weight:bold;"></p>
+</div>
+<!-- Pregunta 2 de opción múltiple -->
+<div class="activity-box">
+    <h4>5. Pregunta de opción múltiple</h4>
+    <p><strong>¿Cuál de los siguientes orgánulos es el encargado de la síntesis de proteínas?</strong></p>
+    <label><input type="radio" name="q2" value="a"> a) Mitocondria</label>
+    <label><input type="radio" name="q2" value="b"> b) Ribosoma</label>
+    <label><input type="radio" name="q2" value="c"> c) Aparato de Golgi</label>
+    <button class="btn-check" onclick="checkMC2()">Verificar Respuesta</button>
+    <p id="mc-result2" style="margin-top:10px; font-weight:bold;"></p>
+</div>
+
+<!-- Pregunta 3 de opción múltiple -->
+<div class="activity-box">
+    <h4>6. Pregunta de opción múltiple</h4>
+    <p><strong>¿Qué biomolécula es la principal fuente de energía inmediata para la célula?</strong></p>
+    <label><input type="radio" name="q3" value="a"> a) Lípidos</label>
+    <label><input type="radio" name="q3" value="b"> b) Proteínas</label>
+    <label><input type="radio" name="q3" value="c"> c) Carbohidratos (glucosa)</label>
+    <button class="btn-check" onclick="checkMC3()">Verificar Respuesta</button>
+    <p id="mc-result3" style="margin-top:10px; font-weight:bold;"></p>
+</div>
+
+<!-- Pregunta 4 de opción múltiple -->
+<div class="activity-box">
+    <h4>7. Pregunta de opción múltiple</h4>
+    <p><strong>¿Qué proceso celular produce la mayor cantidad de ATP en presencia de oxígeno?</strong></p>
+    <label><input type="radio" name="q4" value="a"> a) Glucólisis</label>
+    <label><input type="radio" name="q4" value="b"> b) Ciclo de Krebs</label>
+    <label><input type="radio" name="q4" value="c"> c) Cadena transportadora de electrones</label>
+    <button class="btn-check" onclick="checkMC4()">Verificar Respuesta</button>
+    <p id="mc-result4" style="margin-top:10px; font-weight:bold;"></p>
+</div>
+<!-- Falso o Verdadero 2 -->
+<div class="activity-box">
+    <h4>8. Falso o Verdadero</h4>
+    <p><strong>La respiración anaerobia produce más ATP que la respiración aerobia.</strong></p>
+    <label><input type="radio" name="fv2" value="v"> Verdadero</label>
+    <label><input type="radio" name="fv2" value="f"> Falso</label>
+    <button class="btn-check" onclick="checkFV2()">Verificar Respuesta</button>
+    <p id="fv-result2" style="margin-top:10px; font-weight:bold;"></p>
+</div>
+
+<!-- Falso o Verdadero 3 -->
+<div class="activity-box">
+    <h4>9. Falso o Verdadero</h4>
+    <p><strong>El ADN se encuentra en el núcleo de todas las células eucariotas.</strong></p>
+    <label><input type="radio" name="fv3" value="v"> Verdadero</label>
+    <label><input type="radio" name="fv3" value="f"> Falso</label>
+    <button class="btn-check" onclick="checkFV3()">Verificar Respuesta</button>
+    <p id="fv-result3" style="margin-top:10px; font-weight:bold;"></p>
+</div>
+
+<!-- Falso o Verdadero 4 -->
+<div class="activity-box">
+    <h4>10. Falso o Verdadero</h4>
+    <p><strong>Los cloroplastos son orgánulos exclusivos de las células animales.</strong></p>
+    <label><input type="radio" name="fv4" value="v"> Verdadero</label>
+    <label><input type="radio" name="fv4" value="f"> Falso</label>
+    <button class="btn-check" onclick="checkFV4()">Verificar Respuesta</button>
+    <p id="fv-result4" style="margin-top:10px; font-weight:bold;"></p>
+</div>
+<div class="activity-box">
+    <h4>11. Relaciona columnas (biomoléculas)</h4>
+    <p>Asocia cada biomolécula con su función principal:</p>
+    <div style="margin: 15px 0; display:grid; grid-template-columns: 1fr; gap: 10px;">
+        <label><strong>Carbohidratos:</strong>
+            <select id="rel4">
+                <option value="">-- Selecciona --</option>
+                <option value="a">Función estructural y enzimática</option>
+                <option value="b">Reserva energética a largo plazo</option>
+                <option value="c">Fuente de energía rápida</option>
+            </select>
+        </label>
+        <label><strong>Lípidos:</strong>
+            <select id="rel5">
+                <option value="">-- Selecciona --</option>
+                <option value="a">Función estructural y enzimática</option>
+                <option value="b">Reserva energética a largo plazo</option>
+                <option value="c">Fuente de energía rápida</option>
+            </select>
+        </label>
+        <label><strong>Proteínas:</strong>
+            <select id="rel6">
+                <option value="">-- Selecciona --</option>
+                <option value="a">Función estructural y enzimática</option>
+                <option value="b">Reserva energética a largo plazo</option>
+                <option value="c">Fuente de energía rápida</option>
+            </select>
+        </label>
+    </div>
+    <button class="btn-check" onclick="checkRel2()">Verificar Respuestas</button>
+    <p id="rel-result2" style="margin-top:10px; font-weight:bold;"></p>
+</div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- GLOSARIO (página 16) -->
+        <!-- ========================================================= -->
+        <div class="page" id="glosario">
+            <h2 class="section-title">Glosario Científico</h2>
+            <div class="glossary-item"><strong>ADN:</strong> Ácido desoxirribonucleico, polímero de nucleótidos que contiene la información genética hereditaria.</div>
+            <div class="glossary-item"><strong>Alelo:</strong> Cada una de las formas alternativas que puede tener un gen en un mismo locus.</div>
+            <div class="glossary-item"><strong>ARN:</strong> Ácido ribonucleico, implicado en la síntesis de proteínas y transmisión de la información genética.</div>
+            <div class="glossary-item"><strong>ATP:</strong> Adenosín trifosfato, molécula principal de transferencia de energía en las células.</div>
+            <div class="glossary-item"><strong>Biomolécula:</strong> Compuesto químico que forma parte de los seres vivos (orgánico o inorgánico).</div>
+            <div class="glossary-item"><strong>Citoplasma:</strong> Medio acuoso interno de la célula donde están suspendidos los organelos.</div>
+            <div class="glossary-item"><strong>Cloroplasto:</strong> Organelo exclusivo de plantas y algas donde se realiza la fotosíntesis.</div>
+            <div class="glossary-item"><strong>Endosimbiosis:</strong> Teoría que explica el origen de mitocondrias y cloroplastos a partir de bacterias fagocitadas.</div>
+            <div class="glossary-item"><strong>Enzima:</strong> Proteína que actúa como catalizador biológico acelerando reacciones químicas.</div>
+            <div class="glossary-item"><strong>Eucariota:</strong> Célula con núcleo verdadero y organelos membranosos.</div>
+            <div class="glossary-item"><strong>Fotosíntesis:</strong> Conversión de energía luminosa en energía química (glucosa) a partir de CO₂ y H₂O.</div>
+            <div class="glossary-item"><strong>Genoma:</strong> Conjunto completo de material genético (ADN) de un organismo.</div>
+            <div class="glossary-item"><strong>Glucólisis:</strong> Primera etapa de la respiración celular, ocurre en el citoplasma y rompe la glucosa en piruvato.</div>
+            <div class="glossary-item"><strong>Lisosoma:</strong> Organelo con enzimas hidrolíticas para la digestión y reciclaje celular.</div>
+            <div class="glossary-item"><strong>Membrana plasmática:</strong> Bicapa lipídica que envuelve la célula y regula el intercambio de sustancias.</div>
+            <div class="glossary-item"><strong>Metabolismo:</strong> Conjunto de reacciones químicas (catabolismo y anabolismo) que ocurren en la célula.</div>
+            <div class="glossary-item"><strong>Mitocondria:</strong> Organelo responsable de la respiración aerobia y producción de ATP.</div>
+            <div class="glossary-item"><strong>Mutación:</strong> Cambio permanente en la secuencia del ADN que puede generar variabilidad.</div>
+            <div class="glossary-item"><strong>Procariota:</strong> Célula simple sin núcleo ni organelos membranosos.</div>
+            <div class="glossary-item"><strong>Ribosoma:</strong> Complejo molecular (ARNr + proteínas) que sintetiza proteínas.</div>
+            <div class="glossary-item"><strong>Selección natural:</strong> Mecanismo evolutivo por el cual los individuos más aptos sobreviven y se reproducen.</div>
+            <div class="glossary-item"><strong>Tejido:</strong> Conjunto de células especializadas con una función común.</div>
+            <div class="glossary-item"><strong>Vacuola:</strong> Orgánulo de almacenamiento de agua, nutrientes y desechos.</div>
+            <div class="glossary-item"><strong>Nucleoide:</strong> Región donde se encuentra el ADN en las células procariotas.</div>
+            <div class="glossary-item"><strong>Heterótrofo:</strong> Organismo que obtiene materia orgánica de otros seres vivos.</div>
+            <div class="glossary-item"><strong>Autótrofo:</strong> Organismo que produce su propio alimento (ej. plantas).</div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- CONCLUSIÓN (página 17) -->
+        <!-- ========================================================= -->
+        <div class="page" id="conclusion">
+            <h2 class="section-title">Conclusión Personal</h2>
+            <p style="text-align:justify; margin-bottom: 20px;">
+                La elaboración de esta revista digital ha sido un viaje fascinante a través de los conceptos fundamentales de la biología,
+                desde la estructura microscópica celular hasta los masivos y complejos niveles de organización de la vida y la evolución. 
+                Comprender cómo funcionan las células, cómo se comunican, cómo obtienen su energía a través de la respiración y cómo 
+                se adaptan las especies mediante la selección natural, me ha permitido valorar la asombrosa complejidad e ingeniería 
+                de la vida en todas sus formas.
+            </p>
+            <p style="text-align:justify; margin-bottom: 20px;">
+                Específicamente desde mi perfil como estudiante de <strong>Técnico en Programación</strong>, descubrí que la biología 
+                y la tecnología informática están profundamente entrelazadas. La bioinformática, el uso de inteligencia artificial para 
+                resolver enigmas como el plegamiento de proteínas, y la gestión de gigantescas bases de datos genómicas son ejemplos 
+                claros de cómo el código y los algoritmos ayudan a responder las grandes preguntas biológicas. Este proyecto me demostró 
+                que el pensamiento lógico-computacional es una de las herramientas más valiosas para la ciencia moderna.
+            </p>
+            <p style="text-align:justify;">
+                En el futuro, planeo aplicar estos conocimientos multidisciplinarios. Profesional e informáticamente, reconozco un 
+                vasto campo laboral en el desarrollo de software científico, plataformas educativas y sistemas de análisis de datos. 
+                En mi vida cotidiana, este entendimiento me permite tomar decisiones mucho más racionales e informadas sobre mi propia 
+                salud metabólica, la nutrición (sabiendo cómo actúan realmente los carbohidratos y las proteínas), y el cuidado del 
+                medio ambiente. La biología ha dejado de ser solo teoría en un libro para convertirse en el código fuente del mundo real 
+                que me rodea.
+            </p>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- REFERENCIAS (página 18) -->
+        <!-- ========================================================= -->
+        <div class="page" id="referencias">
+            <h2 class="section-title">Referencias Bibliográficas</h2>
+            <ol style="font-family:'Segoe UI', sans-serif; padding-left: 25px; line-height: 2;">
+                <li>Alberts, B., Bray, D., Hopkin, K., Johnson, A., Lewis, J., Raff, M., ... & Walter, P. (2015). <em>Biología molecular de la célula</em> (6ª ed.). Garland Science.</li>
+                <li>Campbell, N. A., & Reece, J. B. (2007). <em>Biología</em> (7ª ed.). Editorial Médica Panamericana.</li>
+                <li>Cooper, G. M., & Hausman, R. E. (2014). <em>La célula</em> (7ª ed.). Marbán Libros.</li>
+                <li>Watson, J. D., Baker, T. A., Bell, S. P., & Gann, A. (2014). <em>Biología molecular del gen</em> (7ª ed.). Panamericana.</li>
+                <li>Nelson, D. L., & Cox, M. M. (2017). <em>Principios de bioquímica de Lehninger</em> (7ª ed.). Ediciones Omega.</li>
+                <li>Karp, G. (2013). <em>Biología celular y molecular: conceptos y experimentos</em> (6ª ed.). McGraw-Hill Interamericana.</li>
+                <li>National Center for Biotechnology Information. (2026). <em>GenBank Overview</em>. Recuperado de https://www.ncbi.nlm.nih.gov/genbank/</li>
+                <li>UniProt Consortium. (2026). <em>UniProt: the universal protein knowledgebase</em>. Recuperado de https://www.uniprot.org/</li>
+                <li>Alberts, B., et al. (2022). <em>Essential Cell Biology</em> (5ª ed.). W.W. Norton & Company.</li>
+                <li>Lodish, H., Berk, A., & Kaiser, C. A. (2016). <em>Biología celular y molecular</em> (8ª ed.). Editorial Médica Panamericana.</li>
+                <li>Darwin, C. (1859). <em>El origen de las especies</em>. (Edición conmemorativa).</li>
+                <li>Ridley, M. (2004). <em>Evolution</em> (3ª ed.). Blackwell Publishing.</li>
+            </ol>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- EVIDENCIAS (página 19) -->
+        <!-- ========================================================= -->
+        <div class="page" id="evidencias">
+            <h2 class="section-title">Evidencias del Proceso</h2>
+            <div style="background: #f8fbf9; padding: 25px; border-radius: 10px; border-left: 5px solid #3e7052;">
+                <ul style="font-family:'Segoe UI', sans-serif;">
+                    <li><strong>Herramientas Digitales Utilizadas:</strong> Visual Studio Code (para codificación HTML/CSS/JS), Google Chrome DevTools (inspección), Canva (para edición de imágenes y diseño de infografías), y plataformas de referencia como NCBI y UniProt.</li>
+                    <li><strong>Liga pública de la revista:</strong> <a href="#">https://emanuel-biologia-revista.netlify.app</a> (reemplazar con tu enlace real).</li>
+
+                </ul>
+                <div style="margin-top: 25px; text-align: center;">
+                    <p style="margin-bottom: 10px; font-weight: bold;">Código QR de Acceso:</p>
+                    <div style="width: 150px; height: 150px; background: #ddd; margin: 0 auto; display:flex; align-items:center; justify-content:center; border: 2px dashed #999; border-radius: 8px;">
+                        <em>[Insertar imagen QR aquí]</em>
+                    </div>
+                    <li><strong>Investigación Documental:</strong> <em><img src="d1.png"><img src="d2.png"></em></li>
+                    <li><img src="fo.png">
+                        <img src="to.png">
+                        <img src="po.png">
+                        <img src="lla.png">
+                        <img src="na.png">
+                        <img src="mm.png">
+                    </li>
+                </div>
+            </div>
+            <p style="margin-top:25px; text-align:center;"><strong>Formatos Entregables:</strong> Documento PDF (generado vía impresión desde el navegador), Archivo fuente editable (.html), Enlace web y Código QR funcional.</p>
+        </div>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================================= -->
+    <script>
+        // Array exacto de los IDs de página
+        const pageIds = [
+            'portada', 'indice', 'tema1', 'tema2', 'tema3', 'tema4',
+            'tema5', 'tema6', 'tema7', 'tema8', 'tema9', 'tema10', 'tecnologia',
+            'sabias', 'actividades', 'glosario', 'conclusion',
+            'referencias', 'evidencias'
+        ];
+
+        // Textos para los botones del menú lateral
+        const labels = {
+            portada: '🏠 Portada',
+            indice: '📑 Índice Interactivo',
+            tema1: '1. Concepto de célula',
+            tema2: '2. Tipos de células',
+            tema3: '3. Funciones y organelos',
+            tema4: '4. Unicelulares / Pluricelulares',
+            tema5: '5. Biomoléculas',
+            tema6: '6. Niveles de organización',
+            tema7: '7. Respiración celular',
+            tema8: '8. Tipos de respiración',
+            tema9: '9. Respiración aerobia',
+            tema10: '10. Evolución',
+            tecnologia: '💻 Biología y Tecnología',
+            sabias: '✨ Sabías que...',
+            actividades: '🧩 Actividades',
+            glosario: '📖 Glosario',
+            conclusion: '📝 Conclusión',
+            referencias: '📚 Referencias',
+            evidencias: '📸 Evidencias'
+        };
+
+        const navContainer = document.getElementById('navButtons');
+        
+        // Generación dinámica de botones de navegación
+        pageIds.forEach(id => {
+            const btn = document.createElement('button');
+            btn.textContent = labels[id] || id;
+            btn.dataset.page = id;
+            btn.addEventListener('click', () => navigateTo(id));
+            navContainer.appendChild(btn);
+        });
+
+        // Función principal de cambio de página (SPA Logic)
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.style.animation = 'none';
+                target.offsetHeight; 
+                target.style.animation = null; 
+                target.classList.add('active');
+            }
+
+            document.querySelectorAll('.nav-bar button').forEach(btn => {
+                btn.classList.toggle('active-btn', btn.dataset.page === pageId);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Cargar portada al iniciar
+        navigateTo('portada');
+
+        // =========================================================
+        // LÓGICA DE ACTIVIDADES (ampliada)
+        // =========================================================
+
+        function checkMC() {
+            const selected = document.querySelector('input[name="q1"]:checked');
+            const result = document.getElementById('mc-result');
+            if (!selected) { 
+                result.style.color = '#e74c3c';
+                result.textContent = '❌ Por favor, selecciona una opción antes de verificar.'; 
+                return; 
+            }
+            if (selected.value === 'b') {
+                result.style.color = '#27ae60';
+                result.textContent = '✅ ¡Excelente! Matthias Schleiden (botánico) formuló la teoría celular junto al zoólogo Schwann en 1839.';
+            } else {
+                result.style.color = '#e74c3c';
+                result.textContent = '❌ Respuesta incorrecta. La opción correcta es b) Matthias Schleiden.';
+            }
+        }
+
+        function checkFV() {
+            const selected = document.querySelector('input[name="fv1"]:checked');
+            const result = document.getElementById('fv-result');
+            if (!selected) { 
+                result.style.color = '#e74c3c';
+                result.textContent = '❌ Selecciona Verdadero o Falso.'; 
+                return; 
+            }
+            if (selected.value === 'f') {
+                result.style.color = '#27ae60';
+                result.textContent = '✅ ¡Correcto! Las células procariotas NO tienen núcleo definido; su ADN está disperso en el citoplasma (nucleoide).';
+            } else {
+                result.style.color = '#e74c3c';
+                result.textContent = '❌ Incorrecto. Esa es una característica de las células EUCARIOTAS, no de las procariotas.';
+            }
+        }
+
+        function checkRel() {
+            const r1 = document.getElementById('rel1').value;
+            const r2 = document.getElementById('rel2').value;
+            const r3 = document.getElementById('rel3').value;
+            const result = document.getElementById('rel-result');
+            
+            if (!r1 || !r2 || !r3) { 
+                result.style.color = '#e74c3c';
+                result.textContent = '❌ Selecciona opciones de todos los menús desplegables.'; 
+                return; 
+            }
+            
+            if (r1 === 'b' && r2 === 'c' && r3 === 'a') {
+                result.style.color = '#27ae60';
+                result.textContent = '✅ ¡Perfecto! Mitocondria → Respiración, Cloroplasto → Fotosíntesis, Lisosoma → Digestión.';
+            } else {
+                result.style.color = '#e74c3c';
+                result.textContent = '❌ Alguna respuesta es incorrecta. Pistas: Mitocondria = energía, Cloroplasto = luz, Lisosoma = reciclaje.';
+            }
+        }
+        // =========================================================
+// NUEVAS FUNCIONES PARA ACTIVIDADES ADICIONALES
+// =========================================================
+
+// Opción múltiple 2 (Ribosoma)
+function checkMC2() {
+    const selected = document.querySelector('input[name="q2"]:checked');
+    const result = document.getElementById('mc-result2');
+    if (!selected) {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Selecciona una opción.';
+        return;
+    }
+    if (selected.value === 'b') {
+        result.style.color = '#27ae60';
+        result.textContent = '✅ ¡Correcto! Los ribosomas son los encargados de la síntesis de proteínas.';
+    } else {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Incorrecto. La respuesta correcta es b) Ribosoma.';
+    }
+}
+
+// Opción múltiple 3 (Carbohidratos)
+function checkMC3() {
+    const selected = document.querySelector('input[name="q3"]:checked');
+    const result = document.getElementById('mc-result3');
+    if (!selected) {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Selecciona una opción.';
+        return;
+    }
+    if (selected.value === 'c') {
+        result.style.color = '#27ae60';
+        result.textContent = '✅ ¡Correcto! Los carbohidratos (como la glucosa) son la principal fuente de energía rápida.';
+    } else {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Incorrecto. La respuesta correcta es c) Carbohidratos.';
+    }
+}
+
+// Opción múltiple 4 (Cadena transportadora de electrones)
+function checkMC4() {
+    const selected = document.querySelector('input[name="q4"]:checked');
+    const result = document.getElementById('mc-result4');
+    if (!selected) {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Selecciona una opción.';
+        return;
+    }
+    if (selected.value === 'c') {
+        result.style.color = '#27ae60';
+        result.textContent = '✅ ¡Correcto! La cadena transportadora de electrones produce la mayor cantidad de ATP (hasta 34 ATP).';
+    } else {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Incorrecto. La respuesta correcta es c) Cadena transportadora de electrones.';
+    }
+}
+
+// Falso/Verdadero 2 (Anaerobia produce más ATP → Falso)
+function checkFV2() {
+    const selected = document.querySelector('input[name="fv2"]:checked');
+    const result = document.getElementById('fv-result2');
+    if (!selected) {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Selecciona Verdadero o Falso.';
+        return;
+    }
+    if (selected.value === 'f') {
+        result.style.color = '#27ae60';
+        result.textContent = '✅ ¡Correcto! La respiración anaerobia produce solo 2 ATP, mientras que la aerobia produce 36-38.';
+    } else {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Incorrecto. La afirmación es Falsa.';
+    }
+}
+
+// Falso/Verdadero 3 (ADN en núcleo eucariota → Verdadero)
+function checkFV3() {
+    const selected = document.querySelector('input[name="fv3"]:checked');
+    const result = document.getElementById('fv-result3');
+    if (!selected) {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Selecciona Verdadero o Falso.';
+        return;
+    }
+    if (selected.value === 'v') {
+        result.style.color = '#27ae60';
+        result.textContent = '✅ ¡Correcto! En las células eucariotas, el ADN se encuentra dentro del núcleo.';
+    } else {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Incorrecto. La afirmación es Verdadera.';
+    }
+}
+
+// Falso/Verdadero 4 (Cloroplastos exclusivos de animales → Falso)
+function checkFV4() {
+    const selected = document.querySelector('input[name="fv4"]:checked');
+    const result = document.getElementById('fv-result4');
+    if (!selected) {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Selecciona Verdadero o Falso.';
+        return;
+    }
+    if (selected.value === 'f') {
+        result.style.color = '#27ae60';
+        result.textContent = '✅ ¡Correcto! Los cloroplastos son exclusivos de células vegetales y algas, no de animales.';
+    } else {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Incorrecto. La afirmación es Falsa.';
+    }
+}
+
+// Relacionar columnas 2 (Biomoléculas)
+function checkRel2() {
+    const r4 = document.getElementById('rel4').value;
+    const r5 = document.getElementById('rel5').value;
+    const r6 = document.getElementById('rel6').value;
+    const result = document.getElementById('rel-result2');
+
+    if (!r4 || !r5 || !r6) {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Selecciona una opción en cada menú.';
+        return;
+    }
+
+    if (r4 === 'c' && r5 === 'b' && r6 === 'a') {
+        result.style.color = '#27ae60';
+        result.textContent = '✅ ¡Perfecto! Carbohidratos → Energía rápida, Lípidos → Reserva, Proteínas → Estructural/enzimática.';
+    } else {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Alguna relación es incorrecta. Revisa las funciones de cada biomolécula.';
+    }
+}
+
+// Relacionar columnas 3 (Niveles de organización)
+function checkRel3() {
+    const r7 = document.getElementById('rel7').value;
+    const r8 = document.getElementById('rel8').value;
+    const r9 = document.getElementById('rel9').value;
+    const result = document.getElementById('rel-result3');
+
+    if (!r7 || !r8 || !r9) {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Selecciona una opción en cada menú.';
+        return;
+    }
+
+    if (r7 === 'b' && r8 === 'a' && r9 === 'c') {
+        result.style.color = '#27ae60';
+        result.textContent = '✅ ¡Excelente! Tejido → Músculo, Órgano → Corazón, Sistema → Circulatorio.';
+    } else {
+        result.style.color = '#e74c3c';
+        result.textContent = '❌ Alguna relación es incorrecta. Revisa los niveles de organización.';
+    }
+}
+    </script>
+</body>
+</html>
